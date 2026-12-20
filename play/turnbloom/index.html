@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn four tiles at a time to bring a tiny garden back into bloom. A free, thoughtful puzzle game.">
+  <title>Turnbloom — a little garden of puzzles</title>
+  <link rel="canonical" href="https://taamoo.com/play/turnbloom/">
+<meta property="og:title" content="Turnbloom — a little garden of puzzles">
+<meta property="og:description" content="Turn four tiles at a time to bring a tiny garden back into bloom.">
+<meta property="og:url" content="https://taamoo.com/play/turnbloom/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Turnbloom", "url": "https://taamoo.com/play/turnbloom/", "description": "Turn four tiles at a time and match their symbols to bring a tiny garden back into bloom.", "gamePlatform": "Web browser", "inLanguage": "en", "genre": "Puzzle", "author": {"@type": "Organization", "name": "Taamoo Studio", "url": "https://taamoo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://taamoo.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://taamoo.com/games/"}, {"@type": "ListItem", "position": 3, "name": "Turnbloom", "item": "https://taamoo.com/play/turnbloom/"}]}]}</script>
+<style>
+    :root { color-scheme: dark; font-family: ui-rounded, "Avenir Next", system-ui, sans-serif; background: #101d19; color: #f6f3e7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% -10%, #31584a 0, #172b24 44%, #101d19 100%); }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #f9d97e; outline-offset: 3px; }
+    .shell { width: min(100% - 32px, 920px); margin: auto; padding: 28px 0 40px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { color: #c8ddc7; text-decoration: none; letter-spacing: .18em; font-size: 12px; font-weight: 800; }
+    .tag { color: #9cb7a6; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    main { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(300px, 460px); gap: 42px; align-items: center; padding-top: 34px; }
+    .eyebrow { color: #e6c57c; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { font-family: Georgia, serif; font-size: clamp(46px, 7vw, 76px); line-height: .95; letter-spacing: -.05em; margin: 12px 0 18px; font-weight: 500; }
+    .intro { color: #c3d1c3; font-size: 16px; line-height: 1.6; max-width: 340px; }
+    .how { border-top: 1px solid #446052; margin-top: 28px; padding-top: 16px; color: #b2c9b7; font-size: 13px; line-height: 1.55; }
+    .how strong { color: #f5e9bf; }
+    .panel { background: #203b30; border: 1px solid #537563; border-radius: 28px; padding: 18px; box-shadow: 0 22px 55px #0006, inset 0 1px #ffffff18; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .level { color: #e7d79e; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+    .moves { color: #b9d0bd; font-size: 13px; }
+    .board { position: relative; width: 100%; aspect-ratio: 1; border-radius: 18px; background: #10281e; overflow: hidden; }
+    .goals { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr); }
+    .goal { margin: 4px; border-radius: 13px; position: relative; border: 1px solid #fff2; }
+    .goal span { position: absolute; top: 4px; left: 7px; opacity: .58; color: #fff; }
+    .goal svg { display: block; width: clamp(10px, 2vw, 14px); height: clamp(10px, 2vw, 14px); }
+    .disc svg { display: block; width: 52%; height: 52%; max-width: 38px; max-height: 38px; }
+    .pivot svg { width: 22px; height: 22px; vertical-align: middle; }
+    .pivot.counter svg { transform: scaleX(-1); }
+    .g0 { background: #5d3e3c; } .g1 { background: #655b32; } .g2 { background: #36585b; } .g3 { background: #53465e; }
+    .piece { position: absolute; width: 25%; height: 25%; padding: 14%; padding: clamp(10px, 3.2%, 16px); display: grid; place-items: center; pointer-events: none; transition: left .28s ease, top .28s ease; }
+    .disc { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 50%; color: #23352a; font-size: clamp(22px, 5vw, 38px); box-shadow: inset 0 2px 2px #fff8, 0 5px 10px #0005; transition: transform .2s, box-shadow .2s; }
+    .p0 { background: #f1a995; } .p1 { background: #efda8a; } .p2 { background: #8fd4ca; } .p3 { background: #c9b4df; }
+    .piece.correct .disc { box-shadow: inset 0 2px 2px #fff8, 0 0 0 2px #e9f4d466, 0 5px 10px #0005; }
+    .pivot { position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid #9cba9f; background: #1b3b2f; color: #f7e3a3; font-size: 22px; line-height: 1; box-shadow: 0 3px 8px #0009; z-index: 2; touch-action: manipulation; }
+    .pivot:hover { background: #3c6551; transform: translate(-50%, -50%) scale(1.12); }
+    .pivot:active { transform: translate(-50%, -50%) scale(.92); }
+    .message { min-height: 44px; margin: 14px 0 8px; font-size: 14px; color: #d4e4cf; line-height: 1.4; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .controls button { background: #345747; color: #eff4e8; border: 1px solid #5c7b69; border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 700; }
+    .controls button:hover { background: #496c59; }
+    .controls button:disabled { opacity: .45; cursor: default; }
+    .controls .next { background: #e9d384; color: #23352a; border-color: #e9d384; margin-left: auto; }
+    .controls .next:hover { background: #f8e8aa; }
+    [hidden] { display: none !important; }
+    footer { text-align: center; color: #89a594; font-size: 12px; margin-top: 30px; }
+    @media (max-width: 700px) { .shell { width: min(100% - 24px, 480px); padding-top: 20px; } main { display: flex; flex-direction: column; align-items: stretch; gap: 18px; padding-top: 24px; } h1 { font-size: 49px; margin: 8px 0 10px; } .intro { margin: 0; font-size: 14px; } .how { margin-top: 12px; padding-top: 10px; } .panel { padding: 14px; } footer { margin-top: 18px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  .board.instant .piece { transition:none !important; }
+.garden-picker { display:flex; align-items:center; gap:12px; margin:12px 0; color:#c3d1c3; font-size:13px; }
+.garden-picker button, #close-gardens { min-height:44px; padding:10px 16px; border:1px solid #6c8a77; border-radius:12px; background:#304d40; color:#f5e9bf; font-weight:700; }
+dialog { width:min(92vw, 420px); max-height:90vh; overflow:auto; padding:24px; border:1px solid #6c8a77; border-radius:22px; background:#203b30; color:#f5e9bf; box-shadow:0 18px 60px #0009; }
+dialog::backdrop { background:#08130fcc; }
+dialog h2 { font:700 25px Georgia,serif; margin:0 0 8px; }
+dialog p { color:#b9cebc; font-size:14px; line-height:1.5; margin:0 0 18px; }
+.garden-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:18px; }
+.garden-tile { min-width:0; min-height:72px; border:1px solid #6c8a77; border-radius:14px; background:#304d40; color:#f5e9bf; font-size:22px; font-weight:800; }
+.garden-tile small { display:block; font-size:10px; font-weight:600; margin-top:4px; }
+.garden-tile.current { border:2px solid #f9d97e; background:#496653; }
+#close-gardens { width:100%; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration:0.01ms !important; animation-duration:0.01ms !important; } }
+
+    .mobile-help { display: none; }
+    @media (max-width: 700px) {
+      body { min-height: 100svh; }
+      .shell { width: min(100%, 480px); min-height: 100svh; padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+      header .tag { display: none; }
+      main { flex: 1; padding-top: 10px; gap: 8px; justify-content: center; }
+      .intro-panel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+      .intro-panel .eyebrow, .intro-panel .intro, .intro-panel .how { display: none; }
+      .intro-panel h1 { font-size: 30px; margin: 0; }
+      .mobile-help { display: block; color: #c3d1c3; font-size: 14px; }
+      .mobile-help summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: #f5e9bf; text-decoration: underline; text-underline-offset: 3px; }
+      .mobile-help[open] { width: 100%; }
+      .mobile-help p { margin: 0 0 8px; line-height: 1.5; }
+      .panel { padding: 0; background: transparent; border: 0; box-shadow: none; }
+      .topline { margin-bottom: 4px; }
+      .garden-picker { margin: 4px 0 8px; }
+      .board { width: min(100%, max(240px, calc(100svh - 300px))); margin: 0 auto; }
+      .message { min-height: 1.5em; margin: 8px 0; }
+      .controls { display: grid; grid-template-columns: minmax(0, 1.6fr) 1fr 1fr; gap: 8px; }
+      .controls button { min-height: 44px; padding: 8px; }
+      .controls .next { grid-column: 1 / -1; width: 100%; margin: 0; }
+      footer { display: none; }
+    }
+
+    @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+      body { min-height: 100svh; }
+      .shell { width: min(100%, 920px); min-height: 100svh; padding: 8px 20px; }
+      header .tag { display: none; }
+      main { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding-top: 0; }
+      .intro-panel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+      .intro-panel .eyebrow, .intro-panel .intro, .intro-panel .how { display: none; }
+      .intro-panel h1 { font-size: 26px; margin: 0; }
+      .mobile-help { display: block; color: #c3d1c3; font-size: 14px; }
+      .mobile-help summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: #f5e9bf; text-decoration: underline; text-underline-offset: 3px; }
+      .mobile-help[open] { width: 100%; }
+      .mobile-help p { margin: 0 0 8px; line-height: 1.5; }
+      .panel { display: grid; grid-template-columns: minmax(0, min(100%, max(180px, calc(100svh - 95px)))) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 20px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+      .board { grid-column: 1; grid-row: 1 / 5; width: 100%; }
+      .topline { grid-column: 2; grid-row: 1; margin: 0; }
+      .garden-picker { grid-column: 2; grid-row: 2; margin: 4px 0; }
+      .message { grid-column: 2; grid-row: 3; min-height: 1.5em; margin: 4px 0; }
+      .controls { grid-column: 2; grid-row: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .controls button { min-height: 44px; padding: 6px; }
+      .controls #direction, .controls .next { grid-column: 1 / -1; width: 100%; margin: 0; }
+      footer { display: none; }
+    }
+
+/* Feedback and touch refinements */
+.challenge-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 10px; color:#c5d8c9; font-size:13px; }
+.challenge-bar button, .result-actions button { min-height:44px; padding:9px 14px; border:1px solid #82a38d; border-radius:12px; background:#345747; color:#fff4df; font:inherit; font-weight:700; cursor:pointer; }
+.challenge-bar button:hover, .result-actions button:hover { background:#496c59; }
+.goal span { opacity:.95; top:3px; left:5px; }
+.goal svg { width:clamp(14px, 4vw, 19px); height:clamp(14px, 4vw, 19px); }
+.goal.preview { box-shadow:inset 0 0 0 3px #fff5c8; }
+.pivot { min-width:44px; min-height:44px; touch-action:manipulation; }
+.pivot.hint { outline:3px solid #ffe48d; outline-offset:3px; box-shadow:0 0 0 7px #ffe48d55; }
+.result-dialog { text-align:center; max-width:380px; }
+.result-icon { width:56px; height:56px; margin:0 auto 12px; color:#f3d887; }
+.result-actions { display:grid; gap:8px; }
+.result-actions button:first-child { background:#e9d384; border-color:#e9d384; color:#203729; }
+@media (max-width:700px) { .challenge-bar { justify-content:center; margin:2px 0 8px; } .challenge-bar button { padding:7px 10px; } }
+
+@media (max-width:1000px) and (max-height:500px) and (orientation:landscape) {
+  .board { grid-row:1 / 6; }
+  .challenge-bar { grid-column:2; grid-row:3; margin:0; }
+  .message { grid-row:4; }
+  .controls { grid-row:5; }
+}
+    /* Goal badges and a gentle result flourish */
+    .goal span { z-index: 1; top: 2px; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #16372e; border: 1px solid #dcebd8; opacity: 1; pointer-events: none; }
+    .goal svg { width: 15px; height: 15px; }
+    .result-dialog[open] .result-icon { animation: bloom .55s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes bloom { from { opacity: 0; transform: scale(.65) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    @media (prefers-reduced-motion: reduce) { .result-dialog[open] .result-icon { animation: none; } }
+@media (max-width: 700px) { .challenge-bar { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header><a class="brand" href="/">TAAMOO / PLAY</a><span class="tag">A little puzzle garden</span></header>
+    <main>
+      <section class="intro-panel">
+        <div class="eyebrow">Turn · Match · Bloom</div>
+        <h1>Turnbloom</h1>
+        <p class="intro">A quiet puzzle about putting a garden back together, one little turn at a time.</p>
+        <p class="how"><strong>How to play</strong><br>Tap a turn button between four tiles to turn them. Match each tile’s symbol to the badge above it. Change direction, undo, or reset whenever you like.</p>
+        <details class="mobile-help"><summary>How to play</summary><p>Tap a turn button between four tiles to turn them. Match each tile’s symbol to the badge above it. Change direction, undo, or reset whenever you like. Progress and best turns are saved in this browser when storage is available. Undo remembers up to 200 turns.</p></details>
+      </section>
+      <section class="panel" aria-label="Turnbloom puzzle">
+      <noscript>Turnbloom needs JavaScript to play.</noscript>
+        <div class="topline"><span class="level" id="level"></span><span class="moves" id="moves"></span></div>
+        <div class="garden-picker"><button id="open-gardens" type="button" aria-haspopup="dialog" aria-controls="garden-dialog">Choose garden</button><span id="best-label"></span></div>
+      <dialog id="garden-dialog" aria-labelledby="gardens-title"><h2 id="gardens-title">Choose a garden</h2><p>Pick a garden. Your progress is saved on this device when storage is available.</p><div id="garden-grid" class="garden-grid"></div><button id="close-gardens" type="button">Back to puzzle</button></dialog>
+      <div class="challenge-bar"><button id="challenge" type="button">Try turn challenge</button><button id="leave-challenge" type="button" hidden>Leave challenge</button><span id="challenge-label">No turn limit in garden mode</span></div>
+        <dialog id="result-dialog" class="result-dialog" aria-labelledby="result-title" aria-describedby="result-detail"><svg class="result-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 10h24v12c0 12-5 18-12 18S20 34 20 22V10ZM20 15H10v5c0 8 5 12 12 12M44 15h10v5c0 8-5 12-12 12M32 40v9M22 54h20M26 49h12"/></svg><h2 id="result-title"></h2><p id="result-detail"></p><div class="result-actions"><button id="result-next" type="button">Next garden</button><button id="result-undo" type="button">Undo last turn</button><button id="result-retry" type="button">Try challenge again</button><button id="result-exit" type="button">Return to garden</button><button id="result-close" type="button">Back to board</button></div></dialog>
+        <div class="board" id="board" role="group"><div class="goals" id="goals" aria-hidden="true"></div></div>
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+        <div class="controls"><button id="direction" type="button">⟳ Clockwise</button><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="next" class="next" type="button" hidden>Next garden →</button></div>
+      </section>
+    </main>
+    <footer>No timer. Take your time. Garden progress and best turns are saved in this browser when storage is available. Undo remembers up to 200 turns.</footer>
+  </div>
+  <script>
+    (() => {
+      "use strict";
+      const symbols = ['<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2 15 8.1 21.7 9.1 16.8 13.8 18 20.5 12 17.3 6 20.5 7.2 13.8 2.3 9.1 9 8.1Z"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><circle cx="12" cy="12" r="8.5"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2 21 12 12 22 3 12Z"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2.5 22 20.5H2Z"/></svg>'];
+      const names = ["star", "circle", "diamond", "triangle"];
+      const levels = [
+        [[1, 1, -1]],
+        [[1, 1, 1], [0, 1, -1]],
+        [[1, 1, -1], [2, 1, 1], [1, 0, -1]],
+        [[0, 1, 1], [1, 2, -1], [2, 1, 1]],
+        [[1, 1, 1], [1, 0, 1], [0, 2, -1], [2, 1, -1]],
+        [[2, 1, -1], [1, 2, 1], [0, 1, 1], [1, 0, -1], [1, 1, 1]],
+        [[1, 0, 1], [0, 1, -1], [1, 2, 1], [2, 1, -1], [1, 1, -1], [0, 2, 1]],
+        [[1, 1, 1], [0, 1, 1], [1, 2, -1], [2, 1, 1], [1, 0, -1], [1, 1, -1], [2, 2, 1]]
+      ];
+      const $ = id => document.getElementById(id);
+      const board = $("board"), goals = $("goals"), pieces = [], pivots = [];
+      const kind = i => Math.floor(Math.floor(i / 4) / 2) * 2 + Math.floor((i % 4) / 2);
+      let tiles = [], initial = [], history = [], level = 0, turns = 0, direction = 1, won = false;
+    let challenge = false, feedback = "";
+    const challengeLimits = [3,4,5,5,6,7,8,8]; // Two turns above each exact minimum; see balance check.
+    const limit = () => challengeLimits[level];
+    const storageKey = "turnbloom.v1";
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch (_) {}
+    const validBoard = a => Array.isArray(a) && a.length === 16 && new Set(a).size === 16 && a.every(n => Number.isInteger(n) && n >= 0 && n < 16);
+    const best = levels.map((_, i) => Number.isInteger(saved?.best?.[i]) && saved.best[i] > 0 ? saved.best[i] : null);
+    if (Number.isInteger(saved?.level) && saved.level >= 0 && saved.level < levels.length) level = saved.level;
+    const validState = state => validBoard(state?.tiles) && Array.isArray(state?.history) && state.history.length <= 200 && state.history.every(validBoard) && Number.isInteger(state.turns) && state.turns >= state.history.length && (state.direction === 1 || state.direction === -1);
+    const cloneState = state => ({tiles: state.tiles.slice(), history: state.history.map(a => a.slice()), turns: state.turns, direction: state.direction});
+    const states = levels.map((_, i) => validState(saved?.states?.[i]) ? cloneState(saved.states[i]) : null);
+    if (!states[level] && validState(saved)) states[level] = cloneState(saved);
+    const dialog = $("garden-dialog"), grid = $("garden-grid");
+    const gardenButtons = levels.map((_, i) => {
+      const button = document.createElement("button"); button.type = "button"; button.className = "garden-tile";
+      button.addEventListener("click", () => { if (challenge) { challenge = false; level = i; start(true); } else if (i !== level) { level = i; start(); } dialog.close(); });
+      grid.appendChild(button); return button;
+    });
+    for (let i = 0; i < 16; i++) {
+        const k = kind(i), goal = document.createElement("div"), piece = document.createElement("div");
+        goal.className = `goal g${k}`;
+        goal.innerHTML = `<span>${symbols[k]}</span>`;
+        goals.appendChild(goal);
+        piece.className = "piece";
+        piece.setAttribute("aria-hidden", "true");
+        piece.innerHTML = `<div class="disc p${k}">${symbols[k]}</div>`;
+        board.appendChild(piece);
+        pieces.push(piece);
+      }
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const button = document.createElement("button");
+          button.type = "button"; button.className = "pivot";
+          button.style.left = `${(c + 1) * 25}%`; button.style.top = `${(r + 1) * 25}%`;
+          button.addEventListener("click", event => {
+            if (won || (challenge && turns >= limit())) return;
+          const before = tiles.reduce((n, id, pos) => n + (kind(id) === kind(pos) ? 1 : 0), 0);
+            history.push(tiles.slice()); if (history.length > 200) history.shift();
+            rotate(r, c, direction);
+            turns++;
+          const after = tiles.reduce((n, id, pos) => n + (kind(id) === kind(pos) ? 1 : 0), 0);
+          const delta = after - before; feedback = delta > 0 ? `${delta} more in place!` : delta < 0 ? "Some moved out of place. Undo is always available." : "Turned four tiles. Try another turn or undo.";
+            render(); if (won || (challenge && turns >= limit())) queueResult();
+          });
+          board.appendChild(button); pivots.push({button, r, c});
+        const mark = on => [r * 4 + c, r * 4 + c + 1, (r + 1) * 4 + c, (r + 1) * 4 + c + 1].forEach(i => goals.children[i].classList.toggle("preview", on));
+        button.addEventListener("pointerenter", () => mark(true)); button.addEventListener("pointerleave", () => mark(false));
+        button.addEventListener("focus", () => mark(true)); button.addEventListener("blur", () => mark(false));
+        }
+      }
+    function queueResult() { const snapshot = [level, turns, challenge, tiles.join(",")].join("|"); const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 350; setTimeout(() => { if (snapshot === [level, turns, challenge, tiles.join(",")].join("|") && (won || (challenge && turns >= limit())) && !dialog.open && !$("result-dialog").open) openResult(); }, delay); }
+
+      function openResult() {
+      const matched = tiles.reduce((n, id, pos) => n + (kind(id) === kind(pos) ? 1 : 0), 0);
+      const result = $("result-dialog");
+      $("result-title").textContent = won ? "Garden in bloom!" : "Challenge missed";
+      $("result-detail").textContent = won ? `Solved in ${turns} ${turns === 1 ? "turn" : "turns"}. Best: ${best[level]} ${best[level] === 1 ? "turn" : "turns"}.${challenge ? " Challenge complete!" : ""}` : `${matched} of 16 in place; no turns left. Undo, try again, or return to your saved garden.`;
+      result.querySelector(".result-icon").style.display = won ? "block" : "none";
+      $("result-next").hidden = !won; $("result-close").hidden = !won;
+      $("result-undo").hidden = won; $("result-retry").hidden = won; $("result-exit").hidden = won;
+      $("result-next").textContent = level === levels.length - 1 ? "Play again" : "Next garden";
+      result.showModal(); (won ? $("result-next") : $("result-undo")).focus();
+    }
+    function rotate(r, c, dir) {
+        const a = r * 4 + c, b = a + 1, d = a + 4, e = d + 1;
+        const old = [tiles[a], tiles[b], tiles[e], tiles[d]];
+        const indices = [a, b, e, d];
+        indices.forEach((index, i) => { tiles[index] = old[(i - dir + 4) % 4]; });
+      }
+      function render() {
+        let matched = 0;
+        tiles.forEach((id, position) => {
+          const correct = kind(id) === kind(position), piece = pieces[id];
+          if (correct) matched++;
+          piece.style.left = `${(position % 4) * 25}%`;
+          piece.style.top = `${Math.floor(position / 4) * 25}%`;
+          piece.classList.toggle("correct", correct);
+        });
+        won = matched === 16;
+      if (won && turns > 0 && (best[level] === null || turns < best[level])) best[level] = turns;
+      $("best-label").textContent = best[level] === null ? "8 gardens" : `Best: ${best[level]} ${best[level] === 1 ? "turn" : "turns"}`;
+      gardenButtons.forEach((button, i) => { const status = i === level ? "Current" : best[i] === null ? (states[i]?.turns > 0 ? "Resume" : "Play") : `Best ${best[i]}`; button.innerHTML = `${i + 1}<small>${status}</small>`; button.classList.toggle("current", i === level); button.setAttribute("aria-current", i === level ? "true" : "false"); button.setAttribute("aria-label", `Garden ${i + 1}, ${status}`); });
+      if (!challenge) states[level] = cloneState({tiles, history, turns, direction});
+      try { localStorage.setItem(storageKey, JSON.stringify({level, states, best})); } catch (_) {}
+      const rows = Array.from({length: 4}, (_, r) => `Row ${r + 1}: ${tiles.slice(r * 4, r * 4 + 4).map(id => names[kind(id)]).join(", ")}`).join(". ");
+        board.setAttribute("aria-label", `Puzzle board. ${rows}. Goal beds: stars upper left, circles upper right, diamonds lower left, triangles lower right.`);
+        $("level").textContent = `Garden ${level + 1} / ${levels.length}`;
+        $("moves").textContent = `${turns} ${turns === 1 ? "turn" : "turns"} · ${matched}/16 matched`;
+        $("message").textContent = won ? (level === levels.length - 1 ? "Every garden is in bloom. Beautifully done!" : "In bloom! Ready for the next garden?") : `${matched} of 16 matched. Match each tile to the badge above it.`;
+      if (!won && level === 0 && turns === 0 && direction === 1) $("message").textContent = "Tap the glowing arrow to turn four tiles. Match each tile to the badge above it.";
+        else if (!won && challenge && turns >= limit()) $("message").textContent = "Challenge missed: no turns left. Undo, reset or leave the challenge.";
+
+        else if (!won && feedback) $("message").textContent = `${feedback} ${matched} of 16 in place.`;
+      $("challenge").textContent = `Challenge: ${limit()} turns`; $("challenge").hidden = challenge; $("leave-challenge").hidden = !challenge;
+      $("challenge-label").textContent = challenge ? `${Math.max(0, limit() - turns)} ${limit() - turns === 1 ? "turn" : "turns"} left · undo allowed` : "Garden unlimited · starts fresh";
+        $("next").hidden = !won;
+        $("next").textContent = level === levels.length - 1 ? "Play again" : "Next garden";
+        $("undo").disabled = history.length === 0;
+        $("direction").textContent = direction === 1 ? "Clockwise" : "Counterclockwise";
+        $("direction").setAttribute("aria-label", `Change direction. Currently ${direction === 1 ? "clockwise" : "counterclockwise"}.`);
+        pivots.forEach(({button, r, c}) => {
+          button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0 1 4M20 4v7h-7"/></svg>';
+        button.classList.toggle("counter", direction !== 1);
+          button.setAttribute("aria-label", `Turn the four tiles at row ${r + 1}, column ${c + 1} ${direction === 1 ? "clockwise" : "counterclockwise"}`);
+          button.disabled = won || (challenge && turns >= limit());
+        button.classList.toggle("hint", level === 0 && turns === 0 && r === 1 && c === 1 && direction === 1);
+        });
+      }
+      function start(restore = true) {
+      feedback = "";
+      board.classList.add("instant");
+        tiles = Array.from({length: 16}, (_, i) => i);
+        levels[level].forEach(([r, c, dir]) => rotate(r, c, dir));
+        initial = tiles.slice(); history = []; turns = 0; direction = 1;
+      const candidate = states[level];
+      if (restore && validState(candidate)) { const state = cloneState(candidate); tiles = state.tiles; history = state.history; turns = state.turns; direction = state.direction; }
+      render(); void board.offsetWidth; board.classList.remove("instant");
+      }
+      $("direction").addEventListener("click", () => { direction *= -1; feedback = ""; render(); });
+      $("undo").addEventListener("click", () => { if (history.length) { tiles = history.pop(); turns--; feedback = "Last turn undone."; render(); } });
+      $("reset").addEventListener("click", () => { tiles = initial.slice(); history = []; turns = 0; feedback = ""; render(); });
+      $("next").addEventListener("click", () => { challenge = false; const replay = level === levels.length - 1; level = (level + 1) % levels.length; start(!replay); });
+      $("open-gardens").addEventListener("click", () => { dialog.showModal(); gardenButtons[level].focus(); });
+    $("close-gardens").addEventListener("click", () => dialog.close());
+    $("challenge").addEventListener("click", () => { challenge = true; start(false); });
+    $("leave-challenge").addEventListener("click", () => { challenge = false; start(true); $("challenge").focus(); });
+    $("result-dialog").addEventListener("cancel", event => event.preventDefault());
+    $("result-next").addEventListener("click", () => { $("result-dialog").close(); $("next").click(); pivots[4].button.focus(); });
+    $("result-close").addEventListener("click", () => { $("result-dialog").close(); $("next").focus(); });
+    $("result-undo").addEventListener("click", () => { $("result-dialog").close(); if (history.length) { tiles = history.pop(); turns--; feedback = "Last turn undone."; render(); } $("undo").focus(); });
+    $("result-retry").addEventListener("click", () => { $("result-dialog").close(); start(false); pivots[4].button.focus(); });
+    $("result-exit").addEventListener("click", () => { $("result-dialog").close(); challenge = false; start(true); $("challenge").focus(); });
+    start(true);
+    })();
+  </script>
+</body>
+</html>
