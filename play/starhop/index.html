@@ -41,7 +41,7 @@
   #logo{font-size:clamp(52px,15vw,74px);font-weight:900;letter-spacing:.06em;line-height:1;
     background:linear-gradient(180deg,#FFFFFF 20%,#9BB8FF);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 6px 24px rgba(90,130,255,.45))}
-  #tagline{margin-top:10px;font-size:14px;font-weight:700;letter-spacing:.34em;color:var(--dim);text-transform:uppercase}
+  #tagline{margin-top:10px;font-size:14px;font-weight:700;letter-spacing:.03em;text-align:center;max-width:320px;line-height:1.4;color:var(--dim);text-transform:uppercase}
   #menu-top{display:flex;flex-direction:column;align-items:center}
   #menu-mid{display:flex;flex-direction:column;align-items:center;gap:26px}
   #menu-bottom{display:flex;gap:12px}
@@ -113,6 +113,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taamoo Studio">
 <meta property="og:url" content="https://taamoo.com/play/starhop/">
+<meta property="og:image" content="https://taamoo.com/assets/previews/starhop.webp">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Starhop — One tap arcade Browser Game | Taamoo">
 <meta name="twitter:description" content="Tap to leave one planet’s orbit and launch toward the next planet in an endless gravity hopping game. Play in your browser, no download.">
@@ -191,8 +192,8 @@
   <!-- MENU -->
   <div id="menu" class="screen">
     <div id="menu-top">
-      <div id="logo">STARHOP</div>
-      <div id="tagline">one tap · endless climb</div>
+      <h1 id="logo">STARHOP</h1>
+      <div id="tagline">Orbit a planet, then tap to sling toward the next glow ring.</div>
     </div>
     <div id="menu-mid"><nav aria-label="Game navigation" style="font:12px system-ui;background:#FFF8EC;color:#3A3226;border-radius:20px;padding:6px 12px;margin:12px 0;white-space:nowrap"><a style="color:inherit" href="/games/">All games</a> · <a style="color:inherit" href="/games/#starhop">Starhop guide</a></nav>
       <button id="btn-play" class="btn">▶&nbsp; PLAY</button>

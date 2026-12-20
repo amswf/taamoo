@@ -41,7 +41,7 @@
   #logo{font-size:clamp(44px,12.5vw,62px);font-weight:900;letter-spacing:.04em;line-height:1;
     background:linear-gradient(180deg,#FFF8E7 15%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 6px 20px rgba(255,200,87,.35))}
-  #tagline{margin-top:10px;font-size:13px;font-weight:700;letter-spacing:.32em;color:var(--dim);text-transform:uppercase}
+  #tagline{margin-top:10px;font-size:13px;font-weight:700;letter-spacing:.03em;text-align:center;max-width:320px;line-height:1.4;color:var(--dim);text-transform:uppercase}
   #menu-top,#menu-mid{display:flex;flex-direction:column;align-items:center}
   #menu-mid{gap:16px}
   #menu-bottom{display:flex;gap:12px}
@@ -109,7 +109,7 @@
 <meta property="og:description" content="Putt through letter tiles in order to spell a word, then sink the ball in the cup. Play in your browser, no download.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taamoo Studio">
-<meta property="og:url" content="https://taamoo.com/play/alphaputt/">
+<meta property="og:url" content="https://taamoo.com/play/alphaputt/"> <meta property="og:image" content="https://taamoo.com/assets/previews/alphaputt.webp">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AlphaPutt — Word mini golf Browser Game | Taamoo">
 <meta name="twitter:description" content="Putt through letter tiles in order to spell a word, then sink the ball in the cup. Play in your browser, no download.">
@@ -191,8 +191,8 @@
   <!-- MENU -->
   <div id="menu" class="screen">
     <div id="menu-top">
-      <div id="logo">ALPHAPUTT</div>
-      <div id="tagline">word golf · daily 9</div>
+      <h1 id="logo">ALPHAPUTT</h1>
+      <div id="tagline">Daily word golf: putt through letters in order to spell the word, then sink the ball.</div>
     </div>
     <div id="menu-mid"><nav aria-label="Game navigation" style="font:12px system-ui;background:#FFF8EC;color:#3A3226;border-radius:20px;padding:6px 12px;margin:12px 0;white-space:nowrap"><a style="color:inherit" href="/games/">All games</a> · <a style="color:inherit" href="/games/#alphaputt">AlphaPutt guide</a></nav>
       <button id="btn-daily" class="btn green">⛳&nbsp; DAILY PUTT <span class="streak" id="streak-chip">🔥 0</span></button>
