@@ -48,8 +48,8 @@
     </script>
     <link rel="icon" href="data:," />
     <title>Play Star Ring Workshop — Free Browser Puzzle Game | Taamoo</title>
-    <script type="module" crossorigin src="/play/star-ring-workshop/assets/index-l4S-MFgc.js"></script>
-    <link rel="stylesheet" crossorigin href="/play/star-ring-workshop/assets/index-CLP_Ih4y.css">
+    <script type="module" crossorigin src="/play/star-ring-workshop/assets/index-Oiqv33Gc.js"></script>
+    <link rel="stylesheet" crossorigin href="/play/star-ring-workshop/assets/index-DTsfG4wD.css">
   </head>
   <body>
     <div id="app">
@@ -60,7 +60,7 @@
           <div class="stat"><small>Best</small><strong id="best">0</strong></div>
           <div class="stat"><small>Combo</small><strong id="combo">—</strong></div>
         </div>
-        <div class="order-card"><div class="eyebrow">DAILY ORDER · STARPORT 07</div><div id="orderText">Complete 3 double clears</div><div class="order-progress"><span id="orderFill"></span></div><small id="orderCount">0 / 3</small></div>
+        <div class="order-card"><div class="eyebrow">DAILY ORDER · STARPORT 07</div><div id="orderText">Complete 3 double clears</div><div class="order-progress"><span id="orderFill"></span></div><small id="orderCount">0 / 3</small><small class="daily-best">Today’s best <b id="dailyBest">0</b></small></div>
       </div>
       <div id="game-wrap"><div id="game"></div></div>
       <div id="bottom-ui" class="bottom-ui">
@@ -69,8 +69,8 @@
         <div id="pieces" class="pieces"></div>
         <div class="actions"><button id="abilityBtn" class="primary" disabled>Ring Rescue <span>0/6</span></button><button id="newGameBtn" class="ghost">New Voyage</button></div>
       </div>
-      <div id="message" class="toast"></div>
-      <div id="gameover" class="modal hidden"><div class="modal-card"><div class="modal-kicker">ROUTE INTERRUPTED</div><h1>The ring still burns.</h1><p id="summary">Your starship completed 0 deployments.</p><div class="modal-stats"><div><small>Score</small><b id="finalScore">0</b></div><div><small>Peak Combo</small><b id="finalCombo">0</b></div><div><small>Order</small><b id="finalOrder">0</b></div></div><button id="restartBtn" class="primary wide">Launch Again</button></div></div>
+      <div id="message" class="toast"></div><div id="welcome" class="modal welcome-modal"><div class="modal-card"><div class="modal-kicker">A NEW STARPORT ORDER</div><h1>Place. Clear. Keep going.</h1><p>Drag a module onto the 8×8 board. Complete rows or columns to charge Ring Rescue. Your daily board and best score stay in this browser.</p><div class="welcome-steps"><span>1 · Pick a module</span><span>2 · Fill a line</span><span>3 · Build a combo</span></div><button id="startBtn" class="primary wide">Start Playing</button></div></div>
+      <div id="gameover" class="modal hidden"><div class="modal-card"><div class="modal-kicker">ROUTE INTERRUPTED</div><h1>The ring still burns.</h1><p id="summary">Your starship completed 0 deployments.</p><div class="modal-stats"><div><small>Score</small><b id="finalScore">0</b></div><div><small>Peak Combo</small><b id="finalCombo">0</b></div><div><small>Order</small><b id="finalOrder">0</b></div></div><div class="modal-actions"><button id="shareBtn" class="ghost wide">Share Result</button><button id="restartBtn" class="primary wide">Launch Again</button></div></div></div>
     </div>
   </body>
 </html>
