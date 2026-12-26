@@ -38,7 +38,7 @@ button{font-family:inherit;color:var(--ink);background:none;border:none;cursor:p
 @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 /* ---------- level select ---------- */
 #scr-levels{justify-content:flex-start;padding:calc(20px + env(safe-area-inset-top)) 18px 20px;overflow:hidden}
-#scr-levels h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:26px;letter-spacing:8px;margin:6px 0 2px}
+#scr-levels h1,#scr-levels h2{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:26px;letter-spacing:8px;margin:6px 0 2px}
 #scr-levels .hint{color:var(--dim);font-size:12px;letter-spacing:2px;margin-bottom:10px}
 #chapters{width:100%;max-width:430px;flex:1;overflow-y:auto;pointer-events:auto;padding:4px 2px 30px;
   touch-action:pan-y;scrollbar-width:none}#chapters::-webkit-scrollbar{display:none}
@@ -157,14 +157,14 @@ button{font-family:inherit;color:var(--ink);background:none;border:none;cursor:p
 <canvas id="cv"></canvas>
 <div id="ui">
   <div id="scr-title" class="scr show">
-    <div class="logo">Firefly Pond</div>
+    <h1 class="logo">Firefly Pond</h1>
     <div class="sub">Ripple the water · Light the lamps</div>
     <div style="height:46px"></div>
     <button class="btn" id="bt-start">Enter the Pond</button>
     <nav aria-label="Game navigation" style="font:12px system-ui;background:#FFF8EC;color:#3A3226;border-radius:20px;padding:6px 12px;margin:12px 0;white-space:nowrap"><a style="color:inherit" href="/games/">All games</a> · <a style="color:inherit" href="/games/#ripple">Firefly Pond guide</a></nav><div class="foot">40 levels · The fewer ripples, the brighter the stars</div>
   </div>
   <div id="scr-levels" class="scr">
-    <h1>Levels</h1>
+    <h2>Levels</h2>
     <div class="hint">Clear a level to unlock the next</div>
     <div id="chapters"></div>
   </div>
