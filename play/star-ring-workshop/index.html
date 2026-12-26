@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#081122" />
+    <meta name="description" content="Place starship modules on an 8×8 board, clear rows and columns, build combos and charge Ring Rescue in this free browser block puzzle game from Taamoo Studio." />
+    <link rel="canonical" href="https://taamoo.com/play/star-ring-workshop/" />
+    <meta property="og:title" content="Play Star Ring Workshop — Free Browser Puzzle Game | Taamoo" />
+    <meta property="og:description" content="Place modules, clear starship rows and columns, build combos and keep the ring alive in a free browser puzzle game." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Taamoo Studio" />
+    <meta property="og:url" content="https://taamoo.com/play/star-ring-workshop/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Play Star Ring Workshop — Free Browser Puzzle Game | Taamoo" />
+    <meta name="twitter:description" content="Place modules, clear starship rows and columns, build combos and keep the ring alive in a free browser puzzle game." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://taamoo.com/#studio",
+            "name": "Taamoo Studio",
+            "url": "https://taamoo.com/"
+          },
+          {
+            "@type": "VideoGame",
+            "@id": "https://taamoo.com/play/star-ring-workshop/#game",
+            "name": "Star Ring Workshop",
+            "url": "https://taamoo.com/play/star-ring-workshop/",
+            "description": "A browser block puzzle game about placing starship modules on an 8×8 board, clearing rows and columns, building combos and charging Ring Rescue.",
+            "genre": "Block puzzle",
+            "gamePlatform": "Web browser",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://taamoo.com/#studio" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taamoo.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Games", "item": "https://taamoo.com/games/" },
+              { "@type": "ListItem", "position": 3, "name": "Star Ring Workshop", "item": "https://taamoo.com/play/star-ring-workshop/" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" href="data:," />
+    <title>Play Star Ring Workshop — Free Browser Puzzle Game | Taamoo</title>
+    <script type="module" crossorigin src="/play/star-ring-workshop/assets/index-l4S-MFgc.js"></script>
+    <link rel="stylesheet" crossorigin href="/play/star-ring-workshop/assets/index-CLP_Ih4y.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="hud" class="hud">
+        <div class="brand"><span class="brand-mark">✦</span><div><b>Star Ring Workshop</b><small>STARRING WORKSHOP</small></div></div>
+        <div class="status-row">
+          <div class="stat"><small>Score</small><strong id="score">0</strong></div>
+          <div class="stat"><small>Best</small><strong id="best">0</strong></div>
+          <div class="stat"><small>Combo</small><strong id="combo">—</strong></div>
+        </div>
+        <div class="order-card"><div class="eyebrow">DAILY ORDER · STARPORT 07</div><div id="orderText">Complete 3 double clears</div><div class="order-progress"><span id="orderFill"></span></div><small id="orderCount">0 / 3</small></div>
+      </div>
+      <div id="game-wrap"><div id="game"></div></div>
+      <div id="bottom-ui" class="bottom-ui">
+        <div class="energy-wrap"><div class="energy-label"><span>Ring Energy</span><b id="energyText">0 / 6</b></div><div class="energy-bar"><span id="energyFill"></span></div></div>
+        <div class="piece-label">Current Modules <span>· Plan the order before you place</span></div>
+        <div id="pieces" class="pieces"></div>
+        <div class="actions"><button id="abilityBtn" class="primary" disabled>Ring Rescue <span>0/6</span></button><button id="newGameBtn" class="ghost">New Voyage</button></div>
+      </div>
+      <div id="message" class="toast"></div>
+      <div id="gameover" class="modal hidden"><div class="modal-card"><div class="modal-kicker">ROUTE INTERRUPTED</div><h1>The ring still burns.</h1><p id="summary">Your starship completed 0 deployments.</p><div class="modal-stats"><div><small>Score</small><b id="finalScore">0</b></div><div><small>Peak Combo</small><b id="finalCombo">0</b></div><div><small>Order</small><b id="finalOrder">0</b></div></div><button id="restartBtn" class="primary wide">Launch Again</button></div></div>
+    </div>
+  </body>
+</html>
